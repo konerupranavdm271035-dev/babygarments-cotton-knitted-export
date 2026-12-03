@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Cotton Babywear Export Portal | HS 6111.20 &bull; ITC-HS 61112000</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #faf8f5;
+      color: #1c1917;
+    }
+    .serif { font-family: 'Newsreader', Georgia, serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    input[type="range"] { accent-color: #0f766e; cursor: pointer; }
+    input[type="number"], select { transition: all 0.15s ease; }
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: #0f766e;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    .nav-pill.active {
+      background-color: #0f766e;
+      color: #ffffff;
+    }
+    .nav-pill.active .step-num {
+      background-color: #fef3c7;
+      color: #1c1917;
+    }
+    .export-label-box {
+      background: #ffffff;
+      border: 2px solid #1c1917;
+      box-shadow: 6px 6px 0px #1c1917;
+    }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease-out; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      .tab-panel { display: block !important; margin-bottom: 2rem; page-break-inside: avoid; }
+      body { background: #fff; }
+      .export-label-box { box-shadow: none; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900 flex flex-col min-h-screen">
+
+  <!-- Top Website Utility Bar -->
+  <div class="bg-stone-950 text-stone-300 text-xs border-b border-stone-800 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center space-x-3">
+        <span class="font-extrabold tracking-wider text-amber-300 uppercase">IN-EX &bull; Trade Intelligence</span>
+        <span class="text-stone-600">|</span>
+        <span class="hidden sm:inline text-stone-400">HS 6111.20 (Global) &bull; ITC-HS 61112000 (India Customs)</span>
+        <span class="text-stone-600 hidden md:inline">|</span>
+        <span class="hidden md:inline text-amber-200 font-semibold" id="hdr-student-tag">Submitted by: Koneru Pranav Sai &bull; DM: DM271035</span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <span class="text-stone-400">Verified: <strong class="text-stone-200">ITC Trade Map Beta (2025)</strong> &amp; <strong class="text-stone-200">MacMap</strong></span>
+        <button onclick="openBriefModal()" class="text-teal-300 hover:text-teal-200 font-bold underline underline-offset-2">
+          Executive Brief
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Website Navigation -->
+  <header class="sticky top-0 z-40 bg-[#faf8f5]/95 backdrop-blur border-b border-stone-200 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('overview')">
+        <div class="w-9 h-9 rounded-xl bg-teal-800 text-amber-200 flex items-center justify-center font-extrabold text-sm mono shadow-sm">
+          6111
+        </div>
+        <div>
+          <span class="font-extrabold text-stone-900 text-sm sm:text-base tracking-tight block leading-none">
+            CottonBabywear<span class="text-teal-700">.export</span>
+          </span>
+          <span class="text-[11px] text-stone-500 font-medium">Indian Export Strategy Simulator</span>
+        </div>
+      </div>
+
+      <!-- Interactive Module Tabs (Website Navigation) -->
+      <nav id="main-nav" class="flex items-center space-x-1 overflow-x-auto py-1">
+        <button onclick="switchTab('overview')" data-tab="overview" class="nav-pill active flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">
+          <span>Overview</span>
+        </button>
+        <button onclick="switchTab('step1')" data-tab="step1" class="nav-pill flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">
+          <span class="step-num w-4 h-4 rounded-full bg-stone-200 text-stone-800 inline-flex items-center justify-center text-[10px] mono">1</span>
+          <span>HS &amp; Strategy</span>
+        </button>
+        <button onclick="switchTab('step2')" data-tab="step2" class="nav-pill flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">
+          <span class="step-num w-4 h-4 rounded-full bg-stone-200 text-stone-800 inline-flex items-center justify-center text-[10px] mono">2</span>
+          <span>Edge &amp; Rivals</span>
+        </button>
+        <button onclick="switchTab('step3')" data-tab="step3" class="nav-pill flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">
+          <span class="step-num w-4 h-4 rounded-full bg-stone-200 text-stone-800 inline-flex items-center justify-center text-[10px] mono">3</span>
+          <span>Market Matrix</span>
+        </button>
+        <button onclick="switchTab('step4')" data-tab="step4" class="nav-pill flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">
+          <span class="step-num w-4 h-4 rounded-full bg-stone-200 text-stone-800 inline-flex items-center justify-center text-[10px] mono">4</span>
+          <span>Volume &amp; Fit</span>
+        </button>
+        <button onclick="switchTab('step5')" data-tab="step5" class="nav-pill flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">
+          <span class="step-num w-4 h-4 rounded-full bg-stone-200 text-stone-800 inline-flex items-center justify-center text-[10px] mono">5</span>
+          <span>Unit Economics</span>
+        </button>
+        <button onclick="switchTab('step6')" data-tab="step6" class="nav-pill flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-stone-700 hover:bg-stone-200/70 whitespace-nowrap transition">
+          <span class="step-num w-4 h-4 rounded-full bg-stone-200 text-stone-800 inline-flex items-center justify-center text-[10px] mono">6</span>
+          <span>MacMap &amp; Access</span>
+        </button>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center space-x-2">
+        <button onclick="exportCSV()" title="Download current export plan as CSV" class="px-3 py-1.5 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 rounded-lg text-xs font-bold transition shadow-sm">
+          &#8681; CSV
+        </button>
+        <button onclick="window.print()" title="Print or save full report as PDF" class="px-3 py-1.5 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 rounded-lg text-xs font-bold transition shadow-sm">
+          &#128424; PDF
+        </button>
+        <button onclick="resetAll()" class="px-3 py-1.5 bg-stone-900 hover:bg-stone-800 text-amber-200 rounded-lg text-xs font-bold transition shadow-sm">
+          &#8634; Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Persistent Live Export Shipping Label Banner -->
+  <section class="bg-[#f5f2eb] border-b border-stone-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="export-label-box rounded-xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b-2 border-stone-900">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="bg-stone-900 text-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded uppercase tracking-widest mono">
+              LIVE EXPORT MANIFEST &bull; FY 2026–27
+            </span>
+            <span class="text-xs sm:text-sm font-extrabold text-stone-900">
+              Indian Combed Cotton Babywear
+            </span>
+            <span class="text-[11px] text-stone-500 mono hidden md:inline">
+              HS 6111.20 (World) &bull; ITC-HS 61112000 (India) &bull; 40 pcs (5 kg) / carton
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center space-x-1.5 bg-stone-100 border border-stone-300 rounded px-2 py-0.5 text-[11px]">
+              <span class="font-bold text-stone-600">Name:</span>
+              <input type="text" id="in-student-name" value="Koneru Pranav Sai" oninput="syncStudentInfo()" class="bg-transparent font-bold text-stone-900 w-28 focus:outline-none">
+              <span class="text-stone-400">|</span>
+              <span class="font-bold text-stone-600">DM:</span>
+              <input type="text" id="in-student-dm" value="DM271035" oninput="syncStudentInfo()" class="bg-transparent font-bold text-teal-800 w-20 mono focus:outline-none">
+            </div>
+            <span class="border border-teal-800 bg-teal-50 text-teal-900 text-[10px] font-extrabold px-2 py-0.5 rounded uppercase tracking-wider">
+              GOTS &bull; OEKO-TEX CLASS I
+            </span>
+            <span class="border border-stone-800 bg-amber-100 text-stone-900 text-[10px] font-extrabold px-2 py-0.5 rounded uppercase tracking-wider">
+              FOB INDIA PORT
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+          <div onclick="switchTab('step3')" class="cursor-pointer p-2.5 rounded-lg bg-teal-50/80 border border-teal-900/20 hover:border-teal-700 transition">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-teal-800">Target Market</p>
+            <p id="lbl-market" class="text-sm sm:text-base font-extrabold text-teal-950 mt-0.5 truncate">United Kingdom</p>
+          </div>
+          <div onclick="switchTab('step2')" class="cursor-pointer p-2.5 rounded-lg bg-stone-50 border border-stone-200 hover:border-stone-400 transition">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-stone-500">Edge (RCA &bull; Prem.)</p>
+            <p id="lbl-edge" class="text-sm sm:text-base font-extrabold text-stone-900 mono mt-0.5">7.53 &bull; 1.15&times;</p>
+          </div>
+          <div onclick="switchTab('step4')" class="cursor-pointer p-2.5 rounded-lg bg-stone-50 border border-stone-200 hover:border-stone-400 transition">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-stone-500">Cartons / Year</p>
+            <p id="lbl-cartons" class="text-sm sm:text-base font-extrabold text-stone-900 mono mt-0.5">2,160</p>
+          </div>
+          <div onclick="switchTab('step4')" class="cursor-pointer p-2.5 rounded-lg bg-stone-50 border border-stone-200 hover:border-stone-400 transition">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-stone-500">FOB Revenue</p>
+            <p id="lbl-rev" class="text-sm sm:text-base font-extrabold text-teal-800 mono mt-0.5">$254,880</p>
+          </div>
+          <div onclick="switchTab('step5')" class="cursor-pointer p-2.5 rounded-lg bg-emerald-50/90 border border-emerald-800/20 hover:border-emerald-700 transition">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Base Profit</p>
+            <p id="lbl-profit" class="text-sm sm:text-base font-extrabold text-emerald-950 mono mt-0.5">&#8377;30.4 lakh</p>
+          </div>
+          <div onclick="switchTab('step5')" class="cursor-pointer p-2.5 rounded-lg bg-amber-50/90 border border-amber-800/20 hover:border-amber-700 transition">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-amber-800">Break-Even</p>
+            <p id="lbl-be" class="text-sm sm:text-base font-extrabold text-amber-950 mono mt-0.5">1,108 ctns</p>
+          </div>
+          <div onclick="switchTab('step5')" class="cursor-pointer p-2.5 rounded-lg bg-rose-50/90 border border-rose-800/20 hover:border-rose-700 transition">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-rose-800">Stress Profit</p>
+            <p id="lbl-worst" class="text-sm sm:text-base font-extrabold text-rose-950 mono mt-0.5">&#8377;7.6 lakh</p>
+          </div>
+          <div onclick="switchTab('step6')" class="cursor-pointer p-2.5 rounded-lg bg-sky-50/90 border border-sky-800/20 hover:border-sky-700 transition">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-sky-800">Access Readiness</p>
+            <p id="lbl-ready" class="text-sm sm:text-base font-extrabold text-sky-950 mono mt-0.5">60%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Website Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+
+    <!-- ==================== TAB 0: WEBSITE OVERVIEW / LANDING ==================== -->
+    <div id="panel-overview" class="tab-panel active space-y-8">
+      <!-- Hero Split -->
+      <div class="bg-white border border-stone-200/90 rounded-2xl p-6 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center space-x-2 text-xs font-extrabold uppercase tracking-widest text-teal-800 bg-teal-900/10 px-3 py-1 rounded-full">
+            <span>Trade Analytics Project</span>
+            <span>&bull;</span>
+            <span>ITC Trade Map Beta (2025)</span>
+          </div>
+          <h1 class="serif text-3xl sm:text-5xl font-bold tracking-tight text-stone-900 leading-[1.12]">
+            Indian Cotton Babywear: an export plan you can play with
+          </h1>
+          <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+            Built directly from <strong>ITC Trade Map Beta (2025)</strong> export &amp; import tables and <strong>ITC Market Access Map</strong> (#393644–#393646). Navigate across the six interactive modules below to test comparative advantage, re-weight buyer markets, stress-test unit margins, and verify border compliance.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-3 no-print">
+            <button onclick="switchTab('step1')" class="px-5 py-2.5 bg-teal-800 hover:bg-teal-900 text-white rounded-xl text-xs sm:text-sm font-bold shadow-sm transition">
+              Launch Interactive Model &rarr;
+            </button>
+            <button onclick="openBriefModal()" class="px-5 py-2.5 bg-[#faf8f5] hover:bg-stone-200/70 text-stone-800 border border-stone-300 rounded-xl text-xs sm:text-sm font-bold transition">
+              Read Executive Thesis
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Executive Scorecard -->
+        <div class="lg:col-span-5 bg-[#faf8f5] border border-stone-200 rounded-xl p-5 space-y-3.5">
+          <div class="flex items-center justify-between border-b border-stone-200 pb-2.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-stone-800">Strategic Snapshot (2025 Beta Data)</span>
+            <span class="text-[11px] font-bold text-teal-800 mono">HS 6111.20</span>
+          </div>
+          <div class="space-y-2.5 text-xs">
+            <div class="flex justify-between">
+              <span class="text-stone-500">India Global Exports (Rank #3)</span>
+              <span class="font-extrabold text-stone-900 mono">$788.20M (13.18% share)</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-stone-500">Revealed Comparative Advantage</span>
+              <span class="font-extrabold text-teal-800 mono">7.53 &times; (Strong Edge)</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-stone-500">Anchor Market (UK Share, #1)</span>
+              <span class="font-extrabold text-stone-900 mono">28.61% CIF ($108.07M)</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-stone-500">India &rarr; UK FOB Realization</span>
+              <span class="font-extrabold text-amber-800 mono">$23.59/kg (+14.5% vs UK avg)</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-stone-500">UK Tariff Trajectory</span>
+              <span class="font-extrabold text-emerald-800 mono">8.0% DCTS &rarr; 0.0% CETA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6-Module Interactive Directory Grid -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="serif text-xl sm:text-2xl font-bold text-stone-900">Explore the Six Export Modules</h2>
+          <span class="text-xs text-stone-500">Click any card to open its workspace</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div onclick="switchTab('step1')" class="cursor-pointer bg-white hover:border-teal-700 border border-stone-200 rounded-xl p-5 shadow-sm transition group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800">Step 01</span>
+              <span class="text-xs text-stone-400 group-hover:text-teal-700 font-bold">Open &rarr;</span>
+            </div>
+            <h3 class="font-bold text-stone-900 text-base">HS Classification &amp; Positioning</h3>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+              Compare global 6-digit (<span class="mono">611120</span>) vs. Indian 8-digit (<span class="mono">61112000</span>) customs lines and our certified quality positioning.
+            </p>
+          </div>
+
+          <div onclick="switchTab('step2')" class="cursor-pointer bg-white hover:border-teal-700 border border-stone-200 rounded-xl p-5 shadow-sm transition group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800">Step 02</span>
+              <span class="text-xs text-stone-400 group-hover:text-teal-700 font-bold">Open &rarr;</span>
+            </div>
+            <h3 class="font-bold text-stone-900 text-base">Prove the Edge &amp; Rivals</h3>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+              Simulate India's 7.53&times; RCA, $23.60/kg unit-value premium, UK supplier HHI (0.20), and competition vs. China, Bangladesh &amp; Sri Lanka.
+            </p>
+          </div>
+
+          <div onclick="switchTab('step3')" class="cursor-pointer bg-white hover:border-teal-700 border border-stone-200 rounded-xl p-5 shadow-sm transition group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800">Step 03</span>
+              <span class="text-xs text-stone-400 group-hover:text-teal-700 font-bold">Open &rarr;</span>
+            </div>
+            <h3 class="font-bold text-stone-900 text-base">Score &amp; Shortlist Markets</h3>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+              Adjust criteria weights or test 3 exporter personalities (Balanced, Risk-Averse, Size-Seeker) across UK, US, Germany, Poland &amp; France.
+            </p>
+          </div>
+
+          <div onclick="switchTab('step4')" class="cursor-pointer bg-white hover:border-teal-700 border border-stone-200 rounded-xl p-5 shadow-sm transition group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800">Step 04</span>
+              <span class="text-xs text-stone-400 group-hover:text-teal-700 font-bold">Open &rarr;</span>
+            </div>
+            <h3 class="font-bold text-stone-900 text-base">Volume &amp; Realistic Fit</h3>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+              Reconcile weekly factory carton capacity (2,160 ctns/yr) against the $16.21M UK certified organic/BCI niche (1.57% share).
+            </p>
+          </div>
+
+          <div onclick="switchTab('step5')" class="cursor-pointer bg-white hover:border-teal-700 border border-stone-200 rounded-xl p-5 shadow-sm transition group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800">Step 05</span>
+              <span class="text-xs text-stone-400 group-hover:text-teal-700 font-bold">Open &rarr;</span>
+            </div>
+            <h3 class="font-bold text-stone-900 text-base">Unit Economics &amp; Stress Tests</h3>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+              Model yarn, CMT, and lab costs in &#8377;, track the 1,108-carton break-even gauge, and stress-test freight shocks &amp; lab holds.
+            </p>
+          </div>
+
+          <div onclick="switchTab('step6')" class="cursor-pointer bg-white hover:border-teal-700 border border-stone-200 rounded-xl p-5 shadow-sm transition group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800">Step 06</span>
+              <span class="text-xs text-stone-400 group-hover:text-teal-700 font-bold">Open &rarr;</span>
+            </div>
+            <h3 class="font-bold text-stone-900 text-base">MacMap Tariffs &amp; NTMs</h3>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+              Inspect MacMap tariffs, trade remedies, UK REACH / BS EN 14682 rules, and tick off your 5-point factory export readiness checklist.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: STEP 1 ==================== -->
+    <div id="panel-step1" class="tab-panel space-y-6">
+      <section class="bg-white border border-stone-200/90 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-teal-800">Step 1 &bull; Product Classification</span>
+          <span class="text-xs text-stone-400 mono">6-Digit Global vs. 8-Digit ITC-HS</span>
+        </div>
+        <h2 class="serif text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Find the product's address</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+          <div class="p-4 rounded-xl bg-[#faf8f5] border border-stone-200">
+            <div class="flex items-center justify-between">
+              <span class="mono text-xl font-extrabold text-stone-900">61</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-stone-200 text-stone-700">Chapter (2-digit)</span>
+            </div>
+            <p class="text-xs font-semibold text-stone-700 mt-2">Articles of apparel &amp; clothing accessories, knitted or crocheted</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[#faf8f5] border border-stone-200">
+            <div class="flex items-center justify-between">
+              <span class="mono text-xl font-extrabold text-stone-900">6111</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-stone-200 text-stone-700">Heading (4-digit)</span>
+            </div>
+            <p class="text-xs font-semibold text-stone-700 mt-2">Babies' garments and clothing accessories, knitted or crocheted</p>
+          </div>
+          <div class="p-4 rounded-xl bg-teal-50/80 border-2 border-teal-700">
+            <div class="flex items-center justify-between">
+              <span class="mono text-xl font-extrabold text-teal-900">6111.20</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-teal-800 text-white">Subheading (6-digit)</span>
+            </div>
+            <p class="text-xs font-bold text-teal-950 mt-2">Of cotton (excl. hats) &mdash; identical in every country</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/80 border-2 border-amber-600">
+            <div class="flex items-center justify-between">
+              <span class="mono text-xl font-extrabold text-amber-950">61112000</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-700 text-white">India Only (8-digit)</span>
+            </div>
+            <p class="text-xs font-bold text-amber-950 mt-2">Babies' garments &amp; accessories, of cotton (ITC-HS tariff line)</p>
+          </div>
+        </div>
+
+        <div class="mt-4 p-4 rounded-xl bg-stone-900 text-stone-100 text-xs sm:text-sm">
+          <span class="text-amber-300 font-extrabold uppercase tracking-wider text-xs block mb-1">Classification Rule (Cross-Country vs. National Customs)</span>
+          <p class="text-stone-300 leading-relaxed">
+            Global trade databases stop at <strong>6 digits (<span class="mono text-white">611120</span>)</strong>, which groups all knitted cotton baby garments (bodysuits, rompers, mittens, socks) together. India's customs tariff assigns a single 8-digit national line (<span class="mono text-amber-200">61112000</span>) for Indian shipping bills, RoSCTL/Duty Drawback claims, and India-specific export mirror checks. <strong>Rule:</strong> search at 6 digits to compare importing countries; drill to 8 digits for India's own customs exports.
+          </p>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-stone-500">Commodity Volume Model (China / Bangladesh)</span>
+            <h3 class="text-sm font-bold text-stone-900 mt-1">Basic Uncertified Multi-Packs</h3>
+            <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+              Competes on rock-bottom CMT labour cost ($17.03/kg China global average), high volume, and razor-thin margins. Vulnerable to currency swings and buyer switching.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-800/25">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-800">Our Strategy: Certified Quality Story (India)</span>
+            <h3 class="text-sm font-bold text-teal-950 mt-1">GOTS Organic &amp; BCI Combed Cotton Packs</h3>
+            <p class="text-xs text-stone-700 mt-1.5 leading-relaxed">
+              40 pieces (5 kg @ 125g/pc) per export carton, bio-washed, OEKO-TEX Class I &amp; UK REACH tested, shipped FOB Indian port. Commands <strong>$23.60/kg</strong> (+14.5% over UK import average).
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-stone-200 flex justify-between items-center no-print">
+          <button onclick="switchTab('overview')" class="text-xs font-bold text-stone-500 hover:text-stone-900">&larr; Back to Overview</button>
+          <button onclick="switchTab('step2')" class="px-4 py-2 bg-teal-800 hover:bg-teal-900 text-white rounded-lg text-xs font-bold transition">Next: Prove the Edge &rarr;</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 2: STEP 2 ==================== -->
+    <div id="panel-step2" class="tab-panel space-y-6">
+      <section class="bg-white border border-stone-200/90 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-teal-800">Step 2 &bull; Comparative Advantage &amp; Rivals</span>
+          <span class="text-xs text-stone-400 mono">RCA &bull; Unit Value &bull; UK HHI (0.20)</span>
+        </div>
+        <h2 class="serif text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Do we have an edge?</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-5">
+          <div class="p-5 rounded-xl bg-[#faf8f5] border border-stone-200 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-stone-900">Revealed Comparative Advantage (RCA)</h3>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">Strong Edge (&gt; 1.0)</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">India's share of world 611120 (%)</label>
+                <input type="number" id="in-rca-num" value="13.18" step="0.01" oninput="recalcAll()" class="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-sm font-bold mono">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">India's share of all world exports (%)</label>
+                <input type="number" id="in-rca-den" value="1.75" step="0.01" oninput="recalcAll()" class="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-sm font-bold mono">
+              </div>
+            </div>
+            <div class="p-3.5 bg-white rounded-lg border border-stone-200 flex items-center justify-between">
+              <span class="text-xs font-semibold text-stone-600">RCA = Product Share &divide; Total Export Share</span>
+              <span id="out-rca" class="text-lg font-extrabold text-teal-800 mono">7.53 &times;</span>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              <strong>Trade Map Beta (2025):</strong> India exported <strong>$788.20M</strong> out of $5,981.58M world HS 611120 exports (Rank #3 globally). Inside the UK import market ($377.76M), supplier concentration is open (<strong>Supplier HHI = 0.20</strong>), with India #1 at <strong>28.61%</strong> ($108.07M CIF; $139.74M FOB).
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-[#faf8f5] border border-stone-200 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-stone-900">Unit-Value Realization &amp; Premium</h3>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">Price Story</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Export carton price (US$)</label>
+                <input type="number" id="in-carton-usd" value="118" step="1" oninput="recalcAll()" class="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-sm font-bold mono">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Net weight per carton (kg)</label>
+                <input type="number" id="in-carton-kg" value="5.0" step="0.5" oninput="recalcAll()" class="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-sm font-bold mono">
+              </div>
+            </div>
+            <div class="p-3.5 bg-white rounded-lg border border-stone-200 flex items-center justify-between">
+              <div>
+                <span class="text-xs font-semibold text-stone-600 block">Realized FOB Price per kg</span>
+                <span class="text-[11px] text-stone-400">UK avg import price: <strong>$20.61/kg</strong> ($20,610/T)</span>
+              </div>
+              <div class="text-right">
+                <span id="out-per-kg" class="text-lg font-extrabold text-teal-800 mono">$23.60 / kg</span>
+                <span id="out-prem" class="block text-xs font-bold text-teal-700">1.15&times; UK average</span>
+              </div>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              India's global average UV is <strong>$19.07/kg</strong> (+12.0% above China's $17.03/kg), while Indian combed-cotton FOB shipments to the UK realize <strong>$23.59/kg</strong> ($23,592/Ton).
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-5 gap-6 items-center bg-[#faf8f5] border border-stone-200 rounded-xl p-5">
+          <div class="lg:col-span-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-700 mb-2">Top Suppliers into the UK Market (2025 CIF Imports, $M)</h4>
+            <div class="h-52">
+              <canvas id="rivalsChart"></canvas>
+            </div>
+          </div>
+          <div class="lg:col-span-2 space-y-2.5 text-xs text-stone-700">
+            <p class="font-bold text-stone-900 text-sm">UK Market Rivals (2025 Trade Map Beta)</p>
+            <p><strong>1. India ($108.07M CIF / 28.61%):</strong> #1 supplier; +30% 2-year growth; $20,609/T CIF ($23,592/T FOB).</p>
+            <p><strong>2. Bangladesh ($85.81M / 22.71%):</strong> 0% UK LDC tariff keeps landed costs low on basic cottons.</p>
+            <p><strong>3. Sri Lanka ($79.79M / 21.12%) &amp; 4. China ($56.02M / 14.83%):</strong> China down -11% over 5 years.</p>
+            <p class="p-2.5 rounded-lg bg-teal-900/10 text-teal-950 font-semibold">
+              <strong>Our Defence:</strong> Low concentration (<strong>HHI = 0.20</strong>) and India–UK CETA 0% tariff parity let us expand certified GOTS/BCI multi-packs.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-stone-200 flex justify-between items-center no-print">
+          <button onclick="switchTab('step1')" class="text-xs font-bold text-stone-500 hover:text-stone-900">&larr; Previous: HS &amp; Strategy</button>
+          <button onclick="switchTab('step3')" class="px-4 py-2 bg-teal-800 hover:bg-teal-900 text-white rounded-lg text-xs font-bold transition">Next: Market Matrix &rarr;</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 3: STEP 3 ==================== -->
+    <div id="panel-step3" class="tab-panel space-y-6">
+      <section class="bg-white border border-stone-200/90 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-teal-800">Step 3 &bull; Multi-Criteria Market Selection</span>
+          <div class="flex flex-wrap items-center gap-1.5 no-print">
+            <span class="text-[11px] font-semibold text-stone-500 mr-1">Test Exporter Profiles:</span>
+            <button onclick="applyPreset(25,20,20,20,15)" class="px-2.5 py-1 bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-300 rounded text-[11px] font-bold transition">Balanced (UK Wins)</button>
+            <button onclick="applyPreset(15,15,25,30,15)" class="px-2.5 py-1 bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-300 rounded text-[11px] font-bold transition">Risk-Averse (UK Wins)</button>
+            <button onclick="applyPreset(50,10,15,10,15)" class="px-2.5 py-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 rounded text-[11px] font-bold transition">Size-Seeker (US Wins)</button>
+          </div>
+        </div>
+        <h2 class="serif text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Score the markets &amp; test robustness</h2>
+        <p class="text-sm text-stone-600 mt-1">
+          Scores follow explicit 1-to-5 rules applied to verified 2025 Trade Map Beta &amp; MacMap data. UK wins 2 of 3 exporter profiles, confirming a robust anchor market.
+        </p>
+
+        <details class="mt-4 border border-stone-200 rounded-xl bg-[#faf8f5] overflow-hidden">
+          <summary class="px-4 py-2.5 text-xs font-bold text-stone-800 cursor-pointer hover:bg-stone-100 flex items-center justify-between">
+            <span>&#128203; View Written 1-to-5 Scoring Rules (Set the rule before you score)</span>
+            <span class="text-teal-700 text-[11px]">Click to expand</span>
+          </summary>
+          <div class="overflow-x-auto border-t border-stone-200">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-stone-200/70 text-stone-700 uppercase">
+                  <th class="py-2 px-3">Criterion</th>
+                  <th class="py-2 px-3">Source</th>
+                  <th class="py-2 px-3">Written Rule (Score 1 &rarr; Score 5)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-200 text-stone-600 bg-white">
+                <tr>
+                  <td class="py-1.5 px-3 font-bold text-stone-800">1. Market Size</td>
+                  <td class="py-1.5 px-3">2025 Imports, $M</td>
+                  <td class="py-1.5 px-3">&lt;$250M (1) &rarr; $250–350M (2.5) &rarr; $350–400M (3) &rarr; $400–600M (3.5–4) &rarr; &gt;$1,000M (5)</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-3 font-bold text-stone-800">2. 5-Yr Growth</td>
+                  <td class="py-1.5 px-3">2020–25 Trend %</td>
+                  <td class="py-1.5 px-3">&le;-10% p.a. (2) &rarr; -9% w/ 0% IN resilience (2.5) &rarr; -7% to -4% (3–3.5) &rarr; &gt;0% growth (5)</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-3 font-bold text-stone-800">3. India Share</td>
+                  <td class="py-1.5 px-3">UK CIF Share %</td>
+                  <td class="py-1.5 px-3">&lt;5% (2) &rarr; 5–7% (2.5) &rarr; 7–10% (3) &rarr; 15–25% (4.5) &rarr; &gt;28% #1 supplier (5)</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-3 font-bold text-stone-800">4. Tariff Access</td>
+                  <td class="py-1.5 px-3">MacMap AVE &amp; FTA</td>
+                  <td class="py-1.5 px-3">&gt;15% MFN no FTA (2) &rarr; 8.35% EU GSP vs 0% rivals (3) &rarr; 8.0% DCTS &rarr; 0% CETA parity (5)</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-3 font-bold text-stone-800">5. Price Realization</td>
+                  <td class="py-1.5 px-3">India FOB UV ($/T)</td>
+                  <td class="py-1.5 px-3">&lt;$15k/T (3) &rarr; $16–21k/T (3.5) &rarr; &gt;$23k/T achieved premium (4) &rarr; &gt;$27k/T market UV (5)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4 p-4 bg-[#faf8f5] rounded-xl border border-stone-200">
+          <div>
+            <div class="flex justify-between text-xs font-bold text-stone-700 mb-1">
+              <span>Market Size</span>
+              <span id="w-lbl-size" class="mono text-teal-800">25%</span>
+            </div>
+            <input type="range" id="w-size" min="0" max="50" value="25" oninput="recalcAll()" class="w-full">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold text-stone-700 mb-1">
+              <span>5-Yr Growth</span>
+              <span id="w-lbl-grow" class="mono text-teal-800">20%</span>
+            </div>
+            <input type="range" id="w-grow" min="0" max="50" value="20" oninput="recalcAll()" class="w-full">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold text-stone-700 mb-1">
+              <span>India Share</span>
+              <span id="w-lbl-share" class="mono text-teal-800">20%</span>
+            </div>
+            <input type="range" id="w-share" min="0" max="50" value="20" oninput="recalcAll()" class="w-full">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold text-stone-700 mb-1">
+              <span>Tariff Access</span>
+              <span id="w-lbl-tariff" class="mono text-teal-800">20%</span>
+            </div>
+            <input type="range" id="w-tariff" min="0" max="50" value="20" oninput="recalcAll()" class="w-full">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold text-stone-700 mb-1">
+              <span>Price Realization</span>
+              <span id="w-lbl-uv" class="mono text-teal-800">15%</span>
+            </div>
+            <input type="range" id="w-uv" min="0" max="50" value="15" oninput="recalcAll()" class="w-full">
+          </div>
+        </div>
+
+        <div class="mt-4 overflow-x-auto border border-stone-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-stone-900 text-stone-100 text-xs uppercase tracking-wider">
+                <th class="py-3 px-4">Importing Economy</th>
+                <th class="py-3 px-4 text-right">2025 Imports</th>
+                <th class="py-3 px-4 text-right">5-Yr Growth</th>
+                <th class="py-3 px-4 text-right">India Share (CIF)</th>
+                <th class="py-3 px-4 text-right">India FOB UV ($/T)</th>
+                <th class="py-3 px-4 text-right">Tariff Regime</th>
+                <th class="py-3 px-4 text-right">Weighted Score</th>
+              </tr>
+            </thead>
+            <tbody id="market-table-body" class="divide-y divide-stone-200">
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-stone-200 flex justify-between items-center no-print">
+          <button onclick="switchTab('step2')" class="text-xs font-bold text-stone-500 hover:text-stone-900">&larr; Previous: Edge &amp; Rivals</button>
+          <button onclick="switchTab('step4')" class="px-4 py-2 bg-teal-800 hover:bg-teal-900 text-white rounded-lg text-xs font-bold transition">Next: Volume &amp; Fit &rarr;</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 4: STEP 4 ==================== -->
+    <div id="panel-step4" class="tab-panel space-y-6">
+      <section class="bg-white border border-stone-200/90 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-teal-800">Step 4 &bull; Capacity &amp; Market Sizing</span>
+          <span class="text-xs text-stone-400 mono">Bottom-Up vs. Top-Down</span>
+        </div>
+        <h2 class="serif text-2xl sm:text-3xl font-bold text-stone-900 mt-1">How much can we sell?</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-5">
+          <div class="p-5 rounded-xl bg-[#faf8f5] border border-stone-200 space-y-4">
+            <h3 class="text-sm font-bold text-stone-900">Bottom-up: what can we ship?</h3>
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Cartons / week</label>
+                <input type="number" id="in-ctns-wk" value="45" min="5" max="500" oninput="recalcAll()" class="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-sm font-bold mono">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Operating weeks</label>
+                <input type="number" id="in-weeks" value="48" min="10" max="52" oninput="recalcAll()" class="w-full px-3 py-2 bg-white border border-stone-300 rounded-lg text-sm font-bold mono">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">FOB / carton ($)</label>
+                <input type="text" id="out-carton-usd-ro" value="$118" readonly class="w-full px-3 py-2 bg-stone-100 border border-stone-300 rounded-lg text-sm font-bold mono text-stone-600">
+              </div>
+            </div>
+            <div class="p-3.5 bg-white rounded-lg border border-stone-200 flex items-center justify-between">
+              <div>
+                <span class="text-xs font-semibold text-stone-600 block">Annual Export Volume &amp; Revenue</span>
+                <span id="out-tonnage" class="text-[11px] text-stone-400">86,400 pieces &bull; 10.80 Metric Tons/yr</span>
+              </div>
+              <span id="out-bu-rev" class="text-lg font-extrabold text-teal-800 mono">$254,880</span>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-[#faf8f5] border border-stone-200 space-y-4">
+            <h3 class="text-sm font-bold text-stone-900">Top-down: is that realistic?</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              UK HS 611120 imports: <strong>$377.76M</strong> &bull; UK imports from India (28.61% CIF): <strong>$108.07M</strong> &bull; Certified organic/BCI cotton niche (~15%): <strong>$16.21M</strong>.
+            </p>
+            <div class="p-3.5 bg-white rounded-lg border border-stone-200 flex items-center justify-between">
+              <span class="text-xs font-semibold text-stone-600">Our sales &divide; UK organic niche ($16.21M)</span>
+              <span id="out-mkt-share" class="text-lg font-extrabold text-teal-800 mono">1.57%</span>
+            </div>
+            <p id="out-realism-msg" class="text-xs font-semibold text-teal-900 bg-teal-50 border border-teal-800/20 rounded-lg p-2.5">
+              1.57% niche share &mdash; Under 2%: realistic starter export entry for a mid-sized Indian knitwear unit.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-stone-200 flex justify-between items-center no-print">
+          <button onclick="switchTab('step3')" class="text-xs font-bold text-stone-500 hover:text-stone-900">&larr; Previous: Market Matrix</button>
+          <button onclick="switchTab('step5')" class="px-4 py-2 bg-teal-800 hover:bg-teal-900 text-white rounded-lg text-xs font-bold transition">Next: Unit Economics &rarr;</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 5: STEP 5 ==================== -->
+    <div id="panel-step5" class="tab-panel space-y-6">
+      <section class="bg-white border border-stone-200/90 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-teal-800">Step 5 &bull; Unit Economics &amp; Stress Testing</span>
+          <div class="flex items-center space-x-2">
+            <label class="text-xs font-semibold text-stone-600">&#8377; per US$ (illustrative):</label>
+            <input type="number" id="in-fx" value="85.0" step="0.5" oninput="recalcAll()" class="w-20 px-2 py-1 bg-[#faf8f5] border border-stone-300 rounded text-xs font-bold mono">
+          </div>
+        </div>
+        <h2 class="serif text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Money and risk</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-5">
+          <div class="p-5 rounded-xl bg-[#faf8f5] border border-stone-200 space-y-3">
+            <h3 class="text-sm font-bold text-stone-900">Cost of one 40-pc carton (&#8377;, Indian export benchmark)</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Combed organic yarn &amp; dyeing (&#8377;)</label>
+                <input type="number" id="c-yarn" value="4012" step="50" oninput="recalcAll()" class="w-full px-3 py-1.5 bg-white border border-stone-300 rounded-lg text-sm font-bold mono">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">CMT stitching, snaps &amp; pack (&#8377;)</label>
+                <input type="number" id="c-cmt" value="2312" step="50" oninput="recalcAll()" class="w-full px-3 py-1.5 bg-white border border-stone-300 rounded-lg text-sm font-bold mono">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">UK REACH lab test &amp; FOB port (&#8377;)</label>
+                <input type="number" id="c-log" value="816" step="25" oninput="recalcAll()" class="w-full px-3 py-1.5 bg-white border border-stone-300 rounded-lg text-sm font-bold mono">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 mb-1">Fixed overhead / year (&#8377; lakh)</label>
+                <input type="number" id="c-fixed-lakh" value="32.0" step="1.0" oninput="recalcAll()" class="w-full px-3 py-1.5 bg-white border border-stone-300 rounded-lg text-sm font-bold mono">
+              </div>
+            </div>
+
+            <div class="p-3.5 bg-white rounded-lg border border-stone-200 text-xs sm:text-sm space-y-2">
+              <div class="flex justify-between">
+                <span class="text-stone-600">Price (<span id="out-p-inr" class="mono font-bold">&#8377;10,030</span>) &minus; Variable Costs (<span id="out-vc-inr" class="mono font-bold">&#8377;7,140</span>)</span>
+                <span id="out-margin-inr" class="font-extrabold text-teal-800 mono">= &#8377;2,890 / ctn (28.8%)</span>
+              </div>
+              <div class="pt-1.5 border-t border-stone-100">
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-stone-600 font-semibold">Break-Even Threshold vs. Planned Volume</span>
+                  <span id="out-be-detail" class="font-extrabold text-amber-800 mono">1,108 ctns (51.3% of plan)</span>
+                </div>
+                <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden">
+                  <div id="be-bar" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 51.3%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-xl bg-[#faf8f5] border border-stone-200 space-y-3">
+            <h3 class="text-sm font-bold text-stone-900">Stress-test P&amp;L comparison</h3>
+            <div class="overflow-x-auto border border-stone-200 rounded-lg bg-white">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-stone-900 text-stone-100">
+                    <th class="py-2 px-3">Scenario Line</th>
+                    <th class="py-2 px-3 text-right">Base Case</th>
+                    <th class="py-2 px-3 text-right text-rose-300">Freight/Yarn Shock</th>
+                    <th class="py-2 px-3 text-right text-amber-300">Lab Re-Test Hold</th>
+                  </tr>
+                </thead>
+                <tbody id="stress-table-body" class="divide-y divide-stone-200 mono">
+                </tbody>
+              </table>
+            </div>
+            <div class="h-36 pt-1">
+              <canvas id="profitChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-stone-200 flex justify-between items-center no-print">
+          <button onclick="switchTab('step4')" class="text-xs font-bold text-stone-500 hover:text-stone-900">&larr; Previous: Volume &amp; Fit</button>
+          <button onclick="switchTab('step6')" class="px-4 py-2 bg-teal-800 hover:bg-teal-900 text-white rounded-lg text-xs font-bold transition">Next: MacMap &amp; Access &rarr;</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TAB 6: STEP 6 ==================== -->
+    <div id="panel-step6" class="tab-panel space-y-6">
+      <section class="bg-white border border-stone-200/90 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-teal-800">Step 6 &bull; MacMap Tariffs, Remedies &amp; NTMs</span>
+          <div class="flex items-center space-x-2">
+            <label class="text-xs font-semibold text-stone-600">Inspect market barriers:</label>
+            <select id="sel-barrier-mkt" onchange="updateBarriers()" class="px-3 py-1.5 bg-[#faf8f5] border border-stone-300 rounded-lg text-xs font-bold text-stone-800">
+              <option value="UK">United Kingdom (Winner)</option>
+              <option value="USA">United States (#2)</option>
+              <option value="GER">Germany (#3)</option>
+              <option value="POL">Poland (#4)</option>
+              <option value="FRA">France (#5)</option>
+            </select>
+          </div>
+        </div>
+        <h2 class="serif text-2xl sm:text-3xl font-bold text-stone-900 mt-1">Can we get in?</h2>
+        <p class="text-sm text-stone-600 mt-1">
+          Verify MacMap tariffs, trade remedies, and non-tariff measures, then check off your factory compliance readiness.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-5">
+          <div id="barrier-box" class="p-5 rounded-xl bg-[#faf8f5] border border-stone-200 space-y-3">
+          </div>
+
+          <div class="p-5 rounded-xl bg-[#faf8f5] border border-stone-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-stone-900">Border Readiness Checklist</h3>
+              <span id="out-ready-badge" class="bg-teal-100 text-teal-900 text-xs font-extrabold px-2.5 py-1 rounded mono">Ready: 60% (3 / 5)</span>
+            </div>
+            <div class="space-y-2.5 text-xs sm:text-sm text-stone-700">
+              <label class="flex items-start space-x-2.5 p-2.5 bg-white rounded-lg border border-stone-200 cursor-pointer hover:border-teal-600 transition">
+                <input type="checkbox" checked onchange="recalcAll()" class="chk-ready mt-0.5 rounded text-teal-700">
+                <span><strong>IEC, RCMC (AEPC) &amp; GST LUT:</strong> Active exporter registration (ITC-HS 61112000) and zero-rated IGST Letter of Undertaking.</span>
+              </label>
+              <label class="flex items-start space-x-2.5 p-2.5 bg-white rounded-lg border border-stone-200 cursor-pointer hover:border-teal-600 transition">
+                <input type="checkbox" checked onchange="recalcAll()" class="chk-ready mt-0.5 rounded text-teal-700">
+                <span><strong>UK REACH &amp; Azo-Free Lab Test:</strong> Intertek/SGS accredited lab report (&lt;16 ppm formaldehyde, nickel-free snaps).</span>
+              </label>
+              <label class="flex items-start space-x-2.5 p-2.5 bg-white rounded-lg border border-stone-200 cursor-pointer hover:border-teal-600 transition">
+                <input type="checkbox" checked onchange="recalcAll()" class="chk-ready mt-0.5 rounded text-teal-700">
+                <span><strong>BS EN 14682 Safety &amp; Care Labels:</strong> Zero hood/neck drawstrings; permanent English fiber &amp; UK importer label.</span>
+              </label>
+              <label class="flex items-start space-x-2.5 p-2.5 bg-white rounded-lg border border-stone-200 cursor-pointer hover:border-teal-600 transition">
+                <input type="checkbox" onchange="recalcAll()" class="chk-ready mt-0.5 rounded text-teal-700">
+                <span><strong>India&ndash;UK CETA Rules of Origin (CoO):</strong> Mill yarn invoices proving Indian spinning &amp; knitting for 0% duty.</span>
+              </label>
+              <label class="flex items-start space-x-2.5 p-2.5 bg-white rounded-lg border border-stone-200 cursor-pointer hover:border-teal-600 transition">
+                <input type="checkbox" onchange="recalcAll()" class="chk-ready mt-0.5 rounded text-teal-700">
+                <span><strong>SEDEX SMETA 4-Pillar Social Audit:</strong> Required by UK high-street retailers (Next, M&amp;S, Tesco F&amp;F, Sainsbury's).</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-stone-200 flex justify-between items-center no-print">
+          <button onclick="switchTab('step5')" class="text-xs font-bold text-stone-500 hover:text-stone-900">&larr; Previous: Unit Economics</button>
+          <button onclick="switchTab('overview')" class="px-4 py-2 bg-stone-900 hover:bg-stone-800 text-amber-200 rounded-lg text-xs font-bold transition">Return to Overview &uarr;</button>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Executive Brief Modal -->
+  <div id="brief-modal" class="fixed inset-0 z-50 hidden bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white border border-stone-200 rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-800">Executive Decision Memo</span>
+          <h3 class="serif text-2xl font-bold text-stone-900">Why the UK Anchors India's HS 6111.20 Plan</h3>
+        </div>
+        <button onclick="closeBriefModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm">&times;</button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm text-stone-700 leading-relaxed">
+        <p>
+          <strong>1. Proven Comparative Edge:</strong> India ranks #3 globally in knitted cotton babywear (HS 6111.20 / ITC-HS 61112000) with $788.20M in 2025 exports and an RCA of <strong>7.53&times;</strong>. Rather than fighting China ($17.03/kg) on uncertified basics, certified GOTS/BCI multi-packs realize <strong>$23.60/kg</strong> (+14.5% over UK average).
+        </p>
+        <p>
+          <strong>2. Robust Market Fit:</strong> Across three exporter weighting profiles, the <strong>United Kingdom</strong> wins both the Balanced (3.85) and Risk-Averse (4.18) models. Inside the UK ($377.76M total imports, open HHI = 0.20), India is the #1 supplier (<strong>28.61%</strong> CIF share / $108.07M), and the India&ndash;UK CETA removes the 8.00% DCTS duty to achieve 0.00% tariff parity with Bangladesh.
+        </p>
+        <p>
+          <strong>3. Resilient Unit Economics:</strong> Shipping 2,160 cartons/year ($254,880 FOB, 1.57% of the $16.21M UK certified cotton niche) generates &#8377;30.4 lakh net profit at a 28.8% contribution margin, breaking even at 1,108 cartons (51.3% of plan) and staying profitable (&#8377;7.6 lakh) even under a -20% freight/yarn shock.
+        </p>
+      </div>
+      <div class="pt-3 border-t border-stone-200 flex justify-end">
+        <button onclick="closeBriefModal()" class="px-4 py-2 bg-teal-800 text-white rounded-lg text-xs font-bold">Close Brief</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Website Footer -->
+  <footer class="bg-stone-900 text-stone-400 border-t border-stone-800 py-8 px-4 sm:px-6 lg:px-8 mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+      <div class="space-y-1">
+        <p class="text-stone-200 font-semibold">CottonBabywear.export &bull; Indian Knitted Cotton Babywear Strategy Portal (HS 6111.20 / ITC-HS 61112000) &bull; <span id="ftr-student-tag" class="text-amber-300">Submitted by: Koneru Pranav Sai (DM: DM271035)</span></p>
+        <p>Sources: ITC Trade Map Beta (2025 full-year global &amp; UK/India bilateral trade flows); ITC Market Access Map (#393644, #393645, #393646); AEPC Export Benchmarks.</p>
+      </div>
+      <div class="flex space-x-4 text-stone-300 font-semibold no-print">
+        <button onclick="switchTab('overview')" class="hover:text-amber-300">Overview</button>
+        <button onclick="switchTab('step3')" class="hover:text-amber-300">Market Matrix</button>
+        <button onclick="switchTab('step5')" class="hover:text-amber-300">P&amp;L Model</button>
+        <button onclick="exportCSV()" class="hover:text-amber-300">Download CSV</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const marketsData = [
+      { id: 'UK', name: 'United Kingdom', imports: '$377.76M', growth: '-9% (IN: 0%)', share: '28.61%', uv: '$23,592', tariffTxt: '8.0% DCTS → 0% CETA', sSize: 3.0, sGrow: 2.5, sShare: 5.0, sTariff: 5.0, sUv: 4.0 },
+      { id: 'USA', name: 'United States', imports: '$1,309.05M', growth: '-10% (IN: -6%)', share: '18.62%', uv: '$20,893', tariffTxt: '~16.5% MFN (No FTA)', sSize: 5.0, sGrow: 2.0, sShare: 4.5, sTariff: 2.0, sUv: 3.5 },
+      { id: 'GER', name: 'Germany', imports: '$466.51M', growth: '-7% (IN: -7%)', share: '6.04%', uv: '$21,852', tariffTxt: '8.35% EU GSP (vs 0% BD)', sSize: 4.0, sGrow: 3.0, sShare: 2.5, sTariff: 3.0, sUv: 5.0 },
+      { id: 'POL', name: 'Poland', imports: '$337.72M', growth: '+3% (IN: +19%)', share: '7.93%', uv: '$14,554', tariffTxt: '8.35% EU GSP', sSize: 2.5, sGrow: 5.0, sShare: 3.0, sTariff: 3.0, sUv: 3.0 },
+      { id: 'FRA', name: 'France', imports: '$448.15M', growth: '-4% (IN: -8%)', share: '5.72%', uv: '$16,239', tariffTxt: '8.35% EU GSP', sSize: 3.5, sGrow: 3.5, sShare: 2.5, sTariff: 3.0, sUv: 3.5 }
+    ];
+
+    const barriersInfo = {
+      UK: {
+        title: 'United Kingdom (MacMap #393644, #393645, #393646)',
+        tariff: '2025 Applied AVE: 8.00% (UK DCTS) vs. 10.00% MFN on China & USA. Drops to 0.00% under India–UK CETA (parity with Bangladesh & Vietnam).',
+        remedies: '0 active anti-dumping, countervailing, or safeguard duties against India.',
+        ntms: '0 discriminatory bilateral NTMs. Exporters meet 3 horizontal UK rules: (1) UK REACH chemical limits (<16 ppm formaldehyde, azo-free, nickel-free snaps), (2) BS EN 14682 zero neck drawstrings, and (3) UK Textile Fiber & Care Labelling.'
+      },
+      USA: {
+        title: 'United States (Top Volume Buyer — $1,309.05M)',
+        tariff: 'MFN applied duty ~16.5% on knitted cotton babywear (no India–US FTA), eroding retailer margins.',
+        remedies: 'No active AD/CVD on Indian HS 611120, though heightened customs scrutiny on forced-labor cotton traceability (UFLPA documentation).',
+        ntms: 'CPSIA mandatory lead/phthalate testing, 16 CFR 1610 flammability standards, and FTC care/fiber labeling.'
+      },
+      GER: {
+        title: 'Germany (Highest Market UV — $27,143/Ton)',
+        tariff: '8.35% EU GSP rate for India vs. 10.45% MFN (China) and 0.00% EBA/FTA for Bangladesh & Vietnam — an 8.35% price handicap.',
+        remedies: '0 active trade remedies against India.',
+        ntms: 'EU REACH (Annex XVII), OEKO-TEX Standard 100 Class I (strictly demanded by German buyers), and DIN EN 14682 cord safety.'
+      },
+      POL: {
+        title: 'Poland (Fastest Growing Top-5 Market — +3% p.a.)',
+        tariff: '8.35% EU GSP tariff for India vs. 0.00% for Bangladesh and Vietnam.',
+        remedies: '0 active trade remedies against India.',
+        ntms: 'EU REACH chemical rules, EN 14682 infant mechanical safety, and Polish-language textile care/fiber labeling.'
+      },
+      FRA: {
+        title: 'France (#3 Global Importer — $448.15M)',
+        tariff: '8.35% EU GSP tariff for India vs. 0.00% for Bangladesh and Vietnam.',
+        remedies: '0 active trade remedies against India.',
+        ntms: 'EU REACH, Triman recycling logo & French AGEC environmental sorting label, and French-language fiber composition tags.'
+      }
+    };
+
+    let rivalsChartInstance = null;
+    let profitChartInstance = null;
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
+      const panel = document.getElementById('panel-' + tabId);
+      const btn = document.querySelector(`.nav-pill[data-tab="${tabId}"]`);
+      if (panel) panel.classList.add('active');
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openBriefModal() {
+      document.getElementById('brief-modal').classList.remove('hidden');
+    }
+
+    function closeBriefModal() {
+      document.getElementById('brief-modal').classList.add('hidden');
+    }
+
+    function initCharts() {
+      const ctxRivals = document.getElementById('rivalsChart').getContext('2d');
+      rivalsChartInstance = new Chart(ctxRivals, {
+        type: 'bar',
+        data: {
+          labels: ['1. India (28.6%)', '2. Bangladesh (22.7%)', '3. Sri Lanka (21.1%)', '4. China (14.8%)', '5. Türkiye (3.0%)'],
+          datasets: [{
+            label: '2025 UK CIF Imports ($ Million)',
+            data: [108.07, 85.81, 79.79, 56.02, 11.46],
+            backgroundColor: ['#0f766e', '#94a3b8', '#cbd5e1', '#cbd5e1', '#e2e8f0'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#e7e5e4' }, ticks: { font: { size: 10 } } },
+            x: { grid: { display: false }, ticks: { font: { size: 10, weight: 'bold' } } }
+          }
+        }
+      });
+
+      const ctxProfit = document.getElementById('profitChart').getContext('2d');
+      profitChartInstance = new Chart(ctxProfit, {
+        type: 'bar',
+        data: {
+          labels: ['Base Case', 'Freight/Yarn Shock', 'Lab Re-Test Hold'],
+          datasets: [{
+            label: 'Net Profit (₹ Lakh)',
+            data: [30.4, 7.6, 14.6],
+            backgroundColor: ['#0f766e', '#e11d48', '#d97706'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { color: '#e7e5e4' }, ticks: { font: { size: 10 } } },
+            y: { grid: { display: false }, ticks: { font: { size: 10, weight: 'bold' } } }
+          }
+        }
+      });
+    }
+
+    function applyPreset(s, g, sh, t, u) {
+      document.getElementById('w-size').value = s;
+      document.getElementById('w-grow').value = g;
+      document.getElementById('w-share').value = sh;
+      document.getElementById('w-tariff').value = t;
+      document.getElementById('w-uv').value = u;
+      recalcAll();
+    }
+
+    function updateBarriers() {
+      const code = document.getElementById('sel-barrier-mkt').value;
+      const b = barriersInfo[code];
+      document.getElementById('barrier-box').innerHTML = `
+        <h3 class="text-sm font-bold text-stone-900">${b.title}</h3>
+        <div class="p-3 bg-white rounded-lg border border-stone-200 text-xs space-y-1">
+          <p class="font-bold text-teal-800">Customs Tariff (MacMap):</p>
+          <p class="text-stone-700">${b.tariff}</p>
+        </div>
+        <div class="p-3 bg-white rounded-lg border border-stone-200 text-xs space-y-1">
+          <p class="font-bold text-sky-800">Trade Remedies:</p>
+          <p class="text-stone-700">${b.remedies}</p>
+        </div>
+        <div class="p-3 bg-white rounded-lg border border-stone-200 text-xs space-y-1">
+          <p class="font-bold text-amber-800">Non-Tariff Measures (TBT / SPS):</p>
+          <p class="text-stone-700">${b.ntms}</p>
+        </div>
+      `;
+    }
+
+    function recalcAll() {
+      const rcaNum = parseFloat(document.getElementById('in-rca-num').value) || 0;
+      const rcaDen = parseFloat(document.getElementById('in-rca-den').value) || 1;
+      const rca = rcaNum / rcaDen;
+      document.getElementById('out-rca').textContent = `${rca.toFixed(2)} ×`;
+
+      const cartonUsd = parseFloat(document.getElementById('in-carton-usd').value) || 0;
+      const cartonKg = parseFloat(document.getElementById('in-carton-kg').value) || 5;
+      const perKg = cartonUsd / cartonKg;
+      const ukAvgKg = 20.61;
+      const prem = perKg / ukAvgKg;
+      document.getElementById('out-per-kg').textContent = `$${perKg.toFixed(2)} / kg`;
+      document.getElementById('out-prem').textContent = `${prem.toFixed(2)}× UK average`;
+      document.getElementById('lbl-edge').textContent = `${rca.toFixed(2)} • ${prem.toFixed(2)}×`;
+
+      const wSize = parseFloat(document.getElementById('w-size').value) || 0;
+      const wGrow = parseFloat(document.getElementById('w-grow').value) || 0;
+      const wShare = parseFloat(document.getElementById('w-share').value) || 0;
+      const wTariff = parseFloat(document.getElementById('w-tariff').value) || 0;
+      const wUv = parseFloat(document.getElementById('w-uv').value) || 0;
+      const wSum = (wSize + wGrow + wShare + wTariff + wUv) || 1;
+
+      document.getElementById('w-lbl-size').textContent = `${Math.round(wSize / wSum * 100)}%`;
+      document.getElementById('w-lbl-grow').textContent = `${Math.round(wGrow / wSum * 100)}%`;
+      document.getElementById('w-lbl-share').textContent = `${Math.round(wShare / wSum * 100)}%`;
+      document.getElementById('w-lbl-tariff').textContent = `${Math.round(wTariff / wSum * 100)}%`;
+      document.getElementById('w-lbl-uv').textContent = `${Math.round(wUv / wSum * 100)}%`;
+
+      const scored = marketsData.map(m => {
+        const sc = (m.sSize * wSize + m.sGrow * wGrow + m.sShare * wShare + m.sTariff * wTariff + m.sUv * wUv) / wSum;
+        return { ...m, score: sc };
+      }).sort((a, b) => b.score - a.score);
+
+      const winner = scored[0];
+      document.getElementById('lbl-market').textContent = winner.name;
+
+      const tbody = document.getElementById('market-table-body');
+      tbody.innerHTML = scored.map((m, idx) => {
+        const isTop = idx === 0;
+        const barPct = Math.min(100, (m.score / 5) * 100);
+        return `
+          <tr class="${isTop ? 'bg-teal-50/70 font-semibold text-stone-900' : 'text-stone-700 hover:bg-stone-50'}">
+            <td class="py-3 px-4">
+              <span class="inline-block w-5 text-xs font-extrabold ${isTop ? 'text-teal-800' : 'text-stone-400'}">#${idx + 1}</span>
+              ${m.name}
+              ${isTop ? '<span class="ml-2 bg-teal-800 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">Winner</span>' : ''}
+            </td>
+            <td class="py-3 px-4 text-right mono">${m.imports}</td>
+            <td class="py-3 px-4 text-right mono">${m.growth}</td>
+            <td class="py-3 px-4 text-right mono">${m.share}</td>
+            <td class="py-3 px-4 text-right mono">${m.uv}</td>
+            <td class="py-3 px-4 text-right text-xs">${m.tariffTxt}</td>
+            <td class="py-3 px-4 text-right">
+              <div class="inline-flex items-center space-x-2">
+                <div class="w-16 h-2 bg-stone-200 rounded-full overflow-hidden hidden sm:block">
+                  <div class="h-full ${isTop ? 'bg-teal-700' : 'bg-stone-400'}" style="width:${barPct}%"></div>
+                </div>
+                <span class="mono font-extrabold ${isTop ? 'text-teal-800' : 'text-stone-800'}">${m.score.toFixed(2)}</span>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const ctnsWk = parseFloat(document.getElementById('in-ctns-wk').value) || 0;
+      const weeks = parseFloat(document.getElementById('in-weeks').value) || 0;
+      const totalCtns = Math.round(ctnsWk * weeks);
+      const totalPcs = totalCtns * 40;
+      const totalTons = (totalCtns * cartonKg) / 1000;
+      const revUsd = totalCtns * cartonUsd;
+      const nicheUsd = 16210950;
+      const nichePct = (revUsd / nicheUsd) * 100;
+
+      document.getElementById('out-carton-usd-ro').value = `$${cartonUsd}`;
+      document.getElementById('out-tonnage').textContent = `${totalPcs.toLocaleString()} pieces • ${totalTons.toFixed(2)} Metric Tons/yr`;
+      document.getElementById('out-bu-rev').textContent = `$${Math.round(revUsd).toLocaleString()}`;
+      document.getElementById('out-mkt-share').textContent = `${nichePct.toFixed(2)}%`;
+
+      let realismText = `${nichePct.toFixed(2)}% niche share — `;
+      if (nichePct < 2) realismText += 'Under 2%: realistic starter export entry for a mid-sized Indian knitwear unit.';
+      else if (nichePct <= 10) realismText += '2–10%: ambitious multi-buyer retail growth plan, credible for an established Indian exporter.';
+      else realismText += 'Over 15%: aggressive capacity concentration — consider diversifying across EU buyers.';
+      document.getElementById('out-realism-msg').textContent = realismText;
+
+      document.getElementById('lbl-cartons').textContent = totalCtns.toLocaleString();
+      document.getElementById('lbl-rev').textContent = `$${Math.round(revUsd).toLocaleString()}`;
+
+      const fx = parseFloat(document.getElementById('in-fx').value) || 85;
+      const priceInr = cartonUsd * fx;
+      const cYarn = parseFloat(document.getElementById('c-yarn').value) || 0;
+      const cCmt = parseFloat(document.getElementById('c-cmt').value) || 0;
+      const cLog = parseFloat(document.getElementById('c-log').value) || 0;
+      const varCostInr = cYarn + cCmt + cLog;
+      const marginInr = priceInr - varCostInr;
+      const marginPct = priceInr > 0 ? (marginInr / priceInr) * 100 : 0;
+
+      const fixedLakh = parseFloat(document.getElementById('c-fixed-lakh').value) || 0;
+      const fixedInr = fixedLakh * 100000;
+      const beCtns = marginInr > 0 ? Math.ceil(fixedInr / marginInr) : 0;
+      const bePctPlan = totalCtns > 0 ? (beCtns / totalCtns) * 100 : 0;
+
+      const s1Ctns = Math.round(totalCtns * 0.80);
+      const s1Margin = marginInr - 600;
+      const s1ContribLakh = (s1Ctns * s1Margin) / 100000;
+      const s1ProfitLakh = s1ContribLakh - fixedLakh;
+
+      const s2Ctns = Math.round(totalCtns * 0.85);
+      const s2Margin = marginInr - 350;
+      const s2ContribLakh = (s2Ctns * s2Margin) / 100000;
+      const s2ProfitLakh = s2ContribLakh - fixedLakh;
+
+      const baseContribLakh = (totalCtns * marginInr) / 100000;
+      const baseProfitLakh = baseContribLakh - fixedLakh;
+
+      document.getElementById('out-p-inr').textContent = `₹${Math.round(priceInr).toLocaleString()}`;
+      document.getElementById('out-vc-inr').textContent = `₹${Math.round(varCostInr).toLocaleString()}`;
+      document.getElementById('out-margin-inr').textContent = `= ₹${Math.round(marginInr).toLocaleString()} / ctn (${marginPct.toFixed(1)}%)`;
+      document.getElementById('out-be-detail').textContent = marginInr > 0 ? `${beCtns.toLocaleString()} ctns (${bePctPlan.toFixed(1)}% of plan)` : 'Negative margin';
+      document.getElementById('be-bar').style.width = `${Math.min(100, Math.max(0, bePctPlan))}%`;
+
+      document.getElementById('stress-table-body').innerHTML = `
+        <tr>
+          <td class="py-2 px-3 font-sans font-semibold text-stone-700">Cartons sold</td>
+          <td class="py-2 px-3 text-right font-bold">${totalCtns.toLocaleString()}</td>
+          <td class="py-2 px-3 text-right">${s1Ctns.toLocaleString()}</td>
+          <td class="py-2 px-3 text-right">${s2Ctns.toLocaleString()}</td>
+        </tr>
+        <tr>
+          <td class="py-2 px-3 font-sans font-semibold text-stone-700">&times; Margin / carton</td>
+          <td class="py-2 px-3 text-right font-bold">₹${Math.round(marginInr).toLocaleString()}</td>
+          <td class="py-2 px-3 text-right">₹${Math.round(s1Margin).toLocaleString()}</td>
+          <td class="py-2 px-3 text-right">₹${Math.round(s2Margin).toLocaleString()}</td>
+        </tr>
+        <tr>
+          <td class="py-2 px-3 font-sans font-semibold text-stone-700">= Contribution</td>
+          <td class="py-2 px-3 text-right font-bold">₹${baseContribLakh.toFixed(1)} L</td>
+          <td class="py-2 px-3 text-right">₹${s1ContribLakh.toFixed(1)} L</td>
+          <td class="py-2 px-3 text-right">₹${s2ContribLakh.toFixed(1)} L</td>
+        </tr>
+        <tr>
+          <td class="py-2 px-3 font-sans font-semibold text-stone-700">&minus; Fixed overhead</td>
+          <td class="py-2 px-3 text-right">₹${fixedLakh.toFixed(1)} L</td>
+          <td class="py-2 px-3 text-right">₹${fixedLakh.toFixed(1)} L</td>
+          <td class="py-2 px-3 text-right">₹${fixedLakh.toFixed(1)} L</td>
+        </tr>
+        <tr class="bg-stone-100 font-extrabold">
+          <td class="py-2 px-3 font-sans text-stone-900">= Net Profit</td>
+          <td class="py-2 px-3 text-right text-teal-800">₹${baseProfitLakh.toFixed(1)} L</td>
+          <td class="py-2 px-3 text-right text-rose-700">₹${s1ProfitLakh.toFixed(1)} L</td>
+          <td class="py-2 px-3 text-right text-amber-800">₹${s2ProfitLakh.toFixed(1)} L</td>
+        </tr>
+      `;
+
+      if (profitChartInstance) {
+        profitChartInstance.data.datasets[0].data = [
+          parseFloat(baseProfitLakh.toFixed(1)),
+          parseFloat(s1ProfitLakh.toFixed(1)),
+          parseFloat(s2ProfitLakh.toFixed(1))
+        ];
+        profitChartInstance.update();
+      }
+
+      document.getElementById('lbl-profit').textContent = `₹${baseProfitLakh.toFixed(1)} lakh`;
+      document.getElementById('lbl-be').textContent = marginInr > 0 ? `${beCtns.toLocaleString()} ctns` : 'N/A';
+      document.getElementById('lbl-worst').textContent = `₹${Math.min(s1ProfitLakh, s2ProfitLakh).toFixed(1)} lakh`;
+
+      const chks = document.querySelectorAll('.chk-ready');
+      let ticked = 0;
+      chks.forEach(c => { if (c.checked) ticked++; });
+      const readyPct = Math.round((ticked / chks.length) * 100);
+      document.getElementById('out-ready-badge').textContent = `Ready: ${readyPct}% (${ticked} / ${chks.length})`;
+      document.getElementById('lbl-ready').textContent = `${readyPct}%`;
+    }
+
+    function exportCSV() {
+      const rows = [
+        ['Metric', 'Value'],
+        ['Submitted By', document.getElementById('in-student-name').value],
+        ['DM Number', document.getElementById('in-student-dm').value],
+        ['Product', 'Indian Combed Cotton Babywear (HS 6111.20 / ITC-HS 61112000)'],
+        ['Target Market', document.getElementById('lbl-market').textContent],
+        ['Edge (RCA & Unit-Value Premium)', document.getElementById('lbl-edge').textContent],
+        ['Planned Cartons / Year', document.getElementById('lbl-cartons').textContent],
+        ['Annual FOB Revenue (USD)', document.getElementById('lbl-rev').textContent],
+        ['Base Case Net Profit (INR)', document.getElementById('lbl-profit').textContent],
+        ['Break-Even Volume', document.getElementById('lbl-be').textContent],
+        ['Worst-Case Stress Profit (INR)', document.getElementById('lbl-worst').textContent],
+        ['Border Access Readiness', document.getElementById('lbl-ready').textContent]
+      ];
+      const csvContent = 'data:text/csv;charset=utf-8,' + rows.map(e => e.map(v => `"${v}"`).join(',')).join('\n');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', 'india_cotton_babywear_export_plan.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function resetAll() {
+      document.getElementById('in-rca-num').value = 13.18;
+      document.getElementById('in-rca-den').value = 1.75;
+      document.getElementById('in-carton-usd').value = 118;
+      document.getElementById('in-carton-kg').value = 5.0;
+      applyPreset(25, 20, 20, 20, 15);
+      document.getElementById('in-ctns-wk').value = 45;
+      document.getElementById('in-weeks').value = 48;
+      document.getElementById('in-fx').value = 85.0;
+      document.getElementById('c-yarn').value = 4012;
+      document.getElementById('c-cmt').value = 2312;
+      document.getElementById('c-log').value = 816;
+      document.getElementById('c-fixed-lakh').value = 32.0;
+      document.getElementById('sel-barrier-mkt').value = 'UK';
+      const chks = document.querySelectorAll('.chk-ready');
+      chks.forEach((c, i) => { c.checked = i < 3; });
+      updateBarriers();
+      recalcAll();
+    }
+
+    function syncStudentInfo() {
+      const nm = document.getElementById('in-student-name').value || 'Koneru Pranav Sai';
+      const dm = document.getElementById('in-student-dm').value || 'DM271035';
+      const hdr = document.getElementById('hdr-student-tag');
+      const ftr = document.getElementById('ftr-student-tag');
+      if (hdr) hdr.textContent = `Submitted by: ${nm} • DM: ${dm}`;
+      if (ftr) ftr.textContent = `Submitted by: ${nm} (DM: ${dm})`;
+    }
+
+    initCharts();
+    updateBarriers();
+    recalcAll();
+  </script>
+</body>
+</html>
